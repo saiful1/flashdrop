@@ -58,10 +58,15 @@ function start(create, requestedRoom) {
     if (msg.type === "answer" && isCreator && pc) {
       await pc.setRemoteDescription(msg.sdp); await flushCandidates();
     }
-    if (msg.type === "candidate" && pc) {
-      if (pc.remoteDescription) await pc.addIceCandidate(msg.candidate).catch(()=>{});
-      else pendingCandidates.push(msg.candidate);
-    }
+    if (msg.type === "candidate") {
+  if (pc && pc.remoteDescription) {
+    await pc.addIceCandidate(msg.candidate).catch(err => {
+      console.error("ICE candidate error:", err);
+    });
+  } else {
+    pendingCandidates.push(msg.candidate);
+  }
+}
     if (msg.type === "peer-left") { setConnected(false); setStatus("Peer disconnected"); }
     if (msg.type === "room-full") { toast("This room already has two devices."); leave(false); }
   };
