@@ -1,5 +1,5 @@
 // Set this to your deployed Cloudflare Worker URL, e.g. wss://flashdrop-signal.YOUR-SUBDOMAIN.workers.dev
-const SIGNALING_URL = "wss://YOUR-WORKER.workers.dev";
+const SIGNALING_URL = "wss://flashdrop.24hourbot.workers.dev";
 const $ = (id) => document.getElementById(id);
 const CHUNK_SIZE = 16 * 1024;
 const MAX_BUFFERED = 1024 * 1024;
