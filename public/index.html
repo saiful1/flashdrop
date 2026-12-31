@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18"><title>FlashDrop — Private file sharing</title>
+<link rel="stylesheet" href="./style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="./app.js" defer></script></head><body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">F</span><span>flash<span class="brand-accent">drop</span></span></a><div class="top-status"><span class="status-dot"></span><span id="topStatus">Ready to connect</span></div></header>
+<main class="shell"><section class="hero"><div class="eyebrow"><span class="spark">✦</span> FAST. PRIVATE. DIRECT.</div><h1>Send files.<br><span class="gradient-text">Not through a server.</span></h1><p class="hero-copy">Move files between your devices with an encrypted peer-to-peer connection. No account. No cloud upload.</p></section>
+<section class="workspace"><div class="main-card"><div class="card-head"><div><div class="section-kicker">YOUR SESSION</div><h2 id="panelTitle">Start a transfer</h2></div><div class="lock-pill">⌁ Encrypted connection</div></div>
+<div id="homeView"><div class="choice-grid">
+<button class="choice-card" id="createBtn"><span class="choice-icon send-icon">↗</span><span class="choice-title">Send files</span><span class="choice-desc">Create a room and share its link or QR code.</span><span class="choice-action">Create sharing room <b>→</b></span></button>
+<button class="choice-card" id="joinBtn"><span class="choice-icon receive-icon">↓</span><span class="choice-title">Receive files</span><span class="choice-desc">Join a room using its code or shared link.</span><span class="choice-action">Join a room <b>→</b></span></button></div>
+<div class="join-row"><input id="roomInput" autocomplete="off" placeholder="Or paste a room code / link"><button class="btn btn-secondary" id="joinCodeBtn">Join room</button></div></div>
+<div id="sessionView" class="hidden"><div class="room-strip"><div><span class="muted-label">ROOM CODE</span><strong id="roomCode">—</strong></div><button class="icon-btn" id="copyCodeBtn" title="Copy room link">⧉</button><span class="connection-state" id="connectionState"><i></i> Waiting for peer</span></div>
+<div class="session-grid"><div class="qr-panel"><div id="qrcode"></div><p>Scan to join this room</p><button class="text-btn" id="copyLinkBtn">Copy invite link</button></div>
+<div class="transfer-panel"><div class="dropzone" id="dropzone"><div class="upload-symbol">↑</div><h3>Drop files here</h3><p>or <button class="inline-btn" id="browseBtn">browse files</button></p><small>Multiple files supported. Keep both devices awake during transfer.</small><input type="file" id="fileInput" multiple hidden></div>
+<div class="peer-note" id="peerNote"><span class="pulse"></span> Share the invite link with the other device.</div><div id="transferList" class="transfer-list"></div></div></div>
+<div class="session-footer"><span id="sessionHint">Keep this page open while transferring.</span><button class="text-btn danger" id="leaveBtn">Leave room</button></div></div></div>
+<div class="side-card"><div class="side-icon">◈</div><h3>Your files stay yours.</h3><p>FlashDrop uses WebRTC data channels for peer-to-peer transfer. The signaling service helps devices find each other; it does not carry file data.</p><div class="feature-line"><span>✓</span> No account required</div><div class="feature-line"><span>✓</span> Encrypted WebRTC transport</div><div class="feature-line"><span>✓</span> Multiple files per session</div><div class="side-foot">Speed depends on devices, Wi-Fi and network route. Some networks need a TURN relay.</div></div></section>
+<footer><span>FLASHDROP</span><span>Direct device-to-device sharing</span></footer></main><div id="toast" class="toast" role="status"></div></body></html>
